@@ -1,0 +1,4 @@
+忽略视频文件，onnx模型文件
+*.mp4
+*.onnx
+*.DS_Store

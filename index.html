@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browser-based YOLOv8 Detection</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Browser-based Object Detection with YOLOv8 & ONNX Runtime</h1>
+    <p>All processing is done locally in your browser. No data is uploaded to any server.</p>
+
+    <div class="container">
+        <div class="controls">
+            <h2>Controls</h2>
+            <div class="control-group">
+                <label for="model-input">1. Load ONNX Model (.onnx):</label>
+                <input type="file" id="model-input" accept=".onnx">
+            </div>
+            <div class="control-group">
+                <label for="labels-input">2. Load Labels File (.names):</label>
+                <input type="file" id="labels-input" accept=".names">
+            </div>
+            <hr>
+            <h3>Choose Input Source</h3>
+            <div class="control-group">
+                <label for="image-input">Load Single Image:</label>
+                <input type="file" id="image-input" accept="image/*">
+            </div>
+            <div class="control-group">
+                <label for="video-input">Load Video:</label>
+                <input type="file" id="video-input" accept="video/*">
+            </div>
+            <div class="control-group">
+                <label for="folder-input">Load Image Folder:</label>
+                <input type="file" id="folder-input" webkitdirectory directory>
+                <small>(May not be supported on all browsers)</small>
+            </div>
+            <p id="status">Status: Waiting for model and labels...</p>
+        </div>
+
+        <div class="display">
+            <h2>Display</h2>
+            <div class="canvas-container">
+                <button id="close-button" style="display: none;">&times;</button>
+                <canvas id="display-canvas"></canvas>
+                <video id="video-source" style="display: none;" controls></video>
+            </div>
+            
+            <div id="image-navigation" style="display: none;">
+                <button id="prev-image">◄ Previous</button>
+                <span id="image-counter"></span>
+                <button id="next-image">Next ►</button>
+            </div>
+        </div>
+    
+    <div class="results-container">
+        <h2>Detection Results</h2>
+        <table id="results-table">
+            <thead>
+                <tr>
+                    <th>Class</th>
+                    <th>Confidence</th>
+                    <th>Coordinates (x, y, w, h)</th>
+                </tr>
+            </thead>
+            <tbody>
+                </tbody>
+        </table>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web/dist/ort.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
